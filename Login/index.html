@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spacega xush kelibsiz</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        linear-gradient(
+          90deg,
+          #003b57,
+          #0d5f6f,
+          #2b7b8d,
+          #0a4c78
+        );
+      overflow:hidden;
+    }
+
+    .card{
+      width:520px;
+      padding:30px;
+      border-radius:30px;
+      background:rgba(255,255,255,0.18);
+      border:1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 8px 32px rgba(0,0,0,0.2);
+      position:relative;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:35px;
+    }
+
+    .offer{
+      color:#666;
+      font-size:18px;
+    }
+
+    .lang{
+      background:white;
+      padding:10px 18px;
+      border-radius:20px;
+      font-weight:600;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    h1{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:10px;
+      color:#1b2230;
+    }
+
+    .sub{
+      text-align:center;
+      color:#666;
+      margin-bottom:30px;
+      font-size:18px;
+    }
+
+    .tabs{
+      display:flex;
+      background:rgba(255,255,255,0.15);
+      border:1px solid rgba(255,255,255,0.4);
+      border-radius:20px;
+      padding:5px;
+      margin-bottom:25px;
+    }
+
+    .tab{
+      flex:1;
+      padding:16px;
+      border:none;
+      border-radius:15px;
+      background:transparent;
+      cursor:pointer;
+      font-size:22px;
+      color:#7a7a7a;
+      transition:.3s;
+      font-weight:600;
+    }
+
+    .tab.active{
+      background:white;
+      color:#222;
+    }
+
+    .input{
+      width:100%;
+      height:60px;
+      border-radius:18px;
+      border:2px solid rgba(255,255,255,0.5);
+      background:rgba(255,255,255,0.35);
+      padding:0 20px;
+      font-size:20px;
+      margin-bottom:18px;
+      outline:none;
+      transition:.3s;
+    }
+
+    .input:focus{
+      border-color:#ff6a2a;
+      background:white;
+    }
+
+    .btn{
+      width:100%;
+      height:65px;
+      border:none;
+      border-radius:20px;
+      background:#d89d8e;
+      color:white;
+      font-size:28px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:10px;
+      transition:.3s;
+    }
+
+    .btn:hover{
+      opacity:.9;
+      transform:scale(1.01);
+    }
+
+    .bottom{
+      margin-top:28px;
+      text-align:center;
+      color:#666;
+      font-size:18px;
+    }
+
+    .bottom a{
+      color:#2e4057;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    /* DASHBOARD */
+
+    .welcome-page{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:
+        linear-gradient(
+          135deg,
+          #021b2b,
+          #063c5a,
+          #0b6a7c
+        );
+      display:none;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      z-index:100;
+    }
+
+    .welcome-page h2{
+      color:white;
+      font-size:70px;
+      text-align:center;
+      animation:zoom 1s ease;
+    }
+
+    .welcome-page p{
+      color:#d8d8d8;
+      font-size:28px;
+      margin-top:20px;
+    }
+
+    .dashboard{
+      margin-top:40px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dashboard h3{
+      color:white;
+      font-size:35px;
+    }
+
+    .logout-btn{
+      padding:18px 40px;
+      border:none;
+      border-radius:20px;
+      background:#ff6b6b;
+      color:white;
+      font-size:22px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .logout-btn:hover{
+      transform:scale(1.05);
+      opacity:.9;
+    }
+
+    @keyframes zoom{
+      from{
+        transform:scale(0.5);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .card{
+        width:95%;
+        padding:20px;
+      }
+
+      h1{
+        font-size:30px;
+      }
+
+      .tab{
+        font-size:18px;
+      }
+
+      .welcome-page h2{
+        font-size:40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+
+  <div class="card">
+
+    <div class="top">
+      <div class="offer">📄 Offerta</div>
+
+      <div class="lang">
+        🌐 O'zb
+      </div>
+    </div>
+
+    <h1>Spacega xush kelibsiz</h1>
+
+    <div class="sub">
+      Bugun nimani o'rganamiz?
+    </div>
+
+    <div class="tabs">
+      <button class="tab active">Student</button>
+      <button class="tab">Ota-ona</button>
+    </div>
+
+    <input type="text" class="input" placeholder="Login">
+    <input type="password" class="input" placeholder="Parol">
+
+    <button class="btn" onclick="login()">
+      Kirish
+    </button>
+
+    <div class="bottom">
+      Akkountga ega emasmisiz?
+      <a href="#">Ro'yhatdan o'tish</a>
+    </div>
+
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+
+  <div class="welcome-page" id="welcomePage">
+
+    <h2>🚀 Hush kelibsiz</h2>
+
+    <p>Mars Spacega</p>
+
+    <div class="dashboard">
+
+      <h3>Tez orada yangi narsalar qoshiladi!</h3>
+
+      <button class="logout-btn" onclick="logout()">
+        Platformadan chiqish
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const tabs = document.querySelectorAll(".tab");
+
+    tabs.forEach(tab => {
+
+      tab.addEventListener("click", () => {
+
+        tabs.forEach(btn => {
+          btn.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+      });
+
+    });
+
+    // LOGIN
+
+    function login(){
+
+      const inputs = document.querySelectorAll(".input");
+
+      const loginValue = inputs[0].value;
+      const passwordValue = inputs[1].value;
+
+      // TO'G'RI LOGIN
+      if(loginValue === "1234" && passwordValue === "1234"){
+
+        // LOGIN PAGE yopiladi
+        document.querySelector(".card").style.display = "none";
+
+        // DASHBOARD ochiladi
+        document.getElementById("welcomePage").style.display = "flex";
+
+      }else{
+
+        alert("ID yoki parol noto'g'ri!");
+
+      }
+    }
+
+    // LOGOUT
+
+    function logout(){
+
+      // DASHBOARD yopiladi
+      document.getElementById("welcomePage").style.display = "none";
+
+      // LOGIN PAGE qaytadi
+      document.querySelector(".card").style.display = "block";
+
+      // INPUTLARNI TOZALASH
+      document.querySelectorAll(".input")[0].value = "";
+      document.querySelectorAll(".input")[1].value = "";
+
+    }
+
+  </script>
+
+</body>
+</html>
